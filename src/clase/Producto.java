@@ -1,33 +1,54 @@
 package clase;
 
 public class Producto {
-    private String codigo;
+    private int id;
     private String nombre;
-    private String categoria;
     private double precio;
-    private int stock;
+    private int cantidad;
 
-    public Producto(String codigo, String nombre, String categoria, double precio, int stock) {
-        this.codigo = codigo;
+    // Constructor vacío
+    public Producto() {
+    }
+    
+    // Constructor con parámetros
+    public Producto(int id, String nombre, double precio, int cantidad) {
+        this.id = id;
         this.nombre = nombre;
-        this.categoria = categoria;
         this.precio = precio;
-        this.stock = stock;
+        this.cantidad = cantidad;
     }
 
-    // Getters y Setters
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
+    public int getId() {
+        return id;
+    }
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getCategoria() { return categoria; }
-    public void setCategoria(String categoria) { this.categoria = categoria; }
+    public String getNombre() {
+        return nombre;
+    }
 
-    public double getPrecio() { return precio; }
-    public void setPrecio(double precio) { this.precio = precio; }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-    public int getStock() { return stock; }
-    public void setStock(int stock) { this.stock = stock; }
+    public double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+    
+    
 }

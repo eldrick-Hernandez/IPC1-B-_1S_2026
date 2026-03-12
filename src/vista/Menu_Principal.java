@@ -26,22 +26,23 @@ public class Menu_Principal extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        Btn_Agregar = new javax.swing.JButton();
-        Btn_Eliminar = new javax.swing.JButton();
+        Btn_AgregarProd = new javax.swing.JButton();
+        Btn_EliminarPro = new javax.swing.JButton();
         Btn_Salir = new javax.swing.JButton();
         Btn_RegisVenta = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        Btn_Acerca = new javax.swing.JButton();
         Btn_GenerarReport = new javax.swing.JButton();
+        Btn_BuscarProduc = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel1.setText("Sistema Inventario");
+        jLabel1.setText("Sistema Inventario / Tienda De Ropa");
 
-        Btn_Agregar.setText("Agregar Producto");
-        Btn_Agregar.setToolTipText("");
+        Btn_AgregarProd.setText("Agregar Producto");
+        Btn_AgregarProd.setToolTipText("");
 
-        Btn_Eliminar.setText("Eliminar Producto");
-        Btn_Eliminar.addActionListener(this::Btn_EliminarActionPerformed);
+        Btn_EliminarPro.setText("Eliminar Producto");
+        Btn_EliminarPro.addActionListener(this::Btn_EliminarProActionPerformed);
 
         Btn_Salir.setText("Salir");
         Btn_Salir.addActionListener(this::Btn_SalirActionPerformed);
@@ -49,70 +50,76 @@ public class Menu_Principal extends javax.swing.JFrame {
         Btn_RegisVenta.setText("Registrar Venta");
         Btn_RegisVenta.addActionListener(this::Btn_RegisVentaActionPerformed);
 
-        jButton2.setText("Acerca ");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        Btn_Acerca.setText("Acerca ");
+        Btn_Acerca.addActionListener(this::Btn_AcercaActionPerformed);
 
-        Btn_GenerarReport.setText("Generar reporte");
+        Btn_GenerarReport.setText("Generar Reporte");
+        Btn_GenerarReport.setToolTipText("");
         Btn_GenerarReport.addActionListener(this::Btn_GenerarReportActionPerformed);
+
+        Btn_BuscarProduc.setText("Buscar Producto");
+        Btn_BuscarProduc.addActionListener(this::Btn_BuscarProducActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(17, 17, 17)
+                .addComponent(Btn_Acerca)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(56, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(34, 34, 34)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Btn_Agregar)
-                            .addComponent(Btn_RegisVenta))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
+                            .addComponent(Btn_BuscarProduc)
+                            .addComponent(Btn_EliminarPro)
+                            .addComponent(Btn_AgregarProd))
+                        .addGap(43, 43, 43)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(Btn_Eliminar)
-                            .addComponent(Btn_GenerarReport))
-                        .addGap(48, 48, 48))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(Btn_Salir)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(jLabel1)
-                                .addGap(58, 58, 58)))
-                        .addComponent(jButton2)
-                        .addGap(16, 16, 16))))
+                            .addComponent(Btn_GenerarReport, javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(Btn_RegisVenta, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addGap(53, 53, 53))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(99, 99, 99))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(Btn_Salir)
+                        .addGap(26, 26, 26))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(Btn_Salir)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel1))
+                        .addGap(58, 58, 58)
+                        .addComponent(jLabel1)
+                        .addGap(52, 52, 52)
+                        .addComponent(Btn_RegisVenta)
+                        .addGap(28, 28, 28)
+                        .addComponent(Btn_GenerarReport)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(jButton2)))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Btn_Agregar)
-                    .addComponent(Btn_Eliminar))
-                .addGap(48, 48, 48)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Btn_RegisVenta)
-                    .addComponent(Btn_GenerarReport))
-                .addContainerGap(125, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addComponent(Btn_Acerca)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Btn_AgregarProd)
+                        .addGap(18, 18, 18)
+                        .addComponent(Btn_EliminarPro)
+                        .addGap(18, 18, 18)
+                        .addComponent(Btn_BuscarProduc)
+                        .addGap(31, 31, 31)))
+                .addComponent(Btn_Salir)
+                .addGap(21, 21, 21))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void Btn_EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_EliminarActionPerformed
+    private void Btn_EliminarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_EliminarProActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_Btn_EliminarActionPerformed
+    }//GEN-LAST:event_Btn_EliminarProActionPerformed
 
     private void Btn_SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_SalirActionPerformed
         // TODO add your handling code here:
@@ -122,13 +129,17 @@ public class Menu_Principal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_Btn_RegisVentaActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void Btn_AcercaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_AcercaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_Btn_AcercaActionPerformed
 
     private void Btn_GenerarReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_GenerarReportActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Btn_GenerarReportActionPerformed
+
+    private void Btn_BuscarProducActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_BuscarProducActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Btn_BuscarProducActionPerformed
 
     /**
      * @param args the command line arguments
@@ -156,12 +167,13 @@ public class Menu_Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton Btn_Agregar;
-    private javax.swing.JButton Btn_Eliminar;
+    private javax.swing.JButton Btn_Acerca;
+    private javax.swing.JButton Btn_AgregarProd;
+    private javax.swing.JButton Btn_BuscarProduc;
+    private javax.swing.JButton Btn_EliminarPro;
     private javax.swing.JButton Btn_GenerarReport;
     private javax.swing.JButton Btn_RegisVenta;
     private javax.swing.JButton Btn_Salir;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }

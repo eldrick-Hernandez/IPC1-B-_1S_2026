@@ -1,59 +1,69 @@
 package clase;
 
-import java.util.Scanner;
-import java.io.FileWriter;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-
 /**
  *
  * @author Eldrick
  */
 public class Inventario_Venta {
 
-    // Función recursiva
-    public static int suma(int n) {
-        if (n == 1) {
-            return 1;
-        } else {
-            return n + suma(n - 1);
+     private Producto[] inventario;
+    private int contador;
+
+    public Inventario_Venta() {
+        inventario = new Producto[100]; // capacidad
+        contador = 0;
+    }
+    
+    
+    public String agregarProducto(String codigo, String nombre, String categoria, double precio, int stock) {
+
+        if (precio <= 0 || stock < 0) {
+            return "Error: Precio y stock deben ser positivos";
         }
+
+        // verificar que el código no exista
+        for (int i = 0; i < contador; i++) {
+            if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
+                return "Error: el código ya existe";
+            }
+        }
+
+        if (contador < inventario.length) {
+            inventario[contador] = new Producto(codigo, nombre, categoria, precio, stock);
+            contador++;
+            return "Producto agregado correctamente";
+        }
+
+        return "Inventario lleno";
     }
 
-    public static void main(String[] args) {
+    public Producto buscarProducto(String codigo) {
 
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Ingrese el valor de n: ");
-        int n = scanner.nextInt();
-
-        int resultado = suma(n);
-
-        String texto = "La suma de 1 hasta " + n + " es: " + resultado;
-
-        try {
-            FileWriter archivo = new FileWriter("Carnet.txt");
-            archivo.write(texto);
-            archivo.close();
-
-            System.out.println("Archivo guardado correctamente.\n");
-
-            BufferedReader lector = new BufferedReader(new FileReader("Carnet.txt"));
-            String linea;
-
-            System.out.println("Contenido del archivo:");
-            while ((linea = lector.readLine()) != null) {
-                System.out.println(linea);
+        for (int i = 0; i < contador; i++) {
+            if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
+                return inventario[i];
             }
-
-            lector.close();
-
-        } catch (IOException e) {
-            System.out.println("Error al manejar el archivo.");
         }
 
-        scanner.close();
+        return null;
+    }
+
+    public String eliminarProducto(String codigo) {
+
+        for (int i = 0; i < contador; i++) {
+
+            if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
+
+                for (int j = i; j < contador - 1; j++) {
+                    inventario[j] = inventario[j + 1];
+                }
+
+                contador--;
+                return "Producto eliminado";
+            }
+        }
+
+        return "Producto no encontrado";
     }
 }
 
