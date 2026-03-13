@@ -3,13 +3,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
-
+import controlador.Controlador_Inventario_Venta;
+import javax.swing.JOptionPane;
 /**
  *
  * @author User
  */
 public class Buscar_Producto extends javax.swing.JFrame {
     
+    private Controlador_Inventario_Venta controlador = new Controlador_Inventario_Venta();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Buscar_Producto.class.getName());
 
     /**
@@ -29,44 +31,70 @@ public class Buscar_Producto extends javax.swing.JFrame {
     private void initComponents() {
 
         jLabel1 = new javax.swing.JLabel();
-        jToggleButton1 = new javax.swing.JToggleButton();
+        Btn_Buscar = new javax.swing.JToggleButton();
+        jLabel2 = new javax.swing.JLabel();
+        Txt_BuscarPro = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Buscar Producto");
 
-        jToggleButton1.setText("jToggleButton1");
-        jToggleButton1.addActionListener(this::jToggleButton1ActionPerformed);
+        Btn_Buscar.setText("Buscar");
+        Btn_Buscar.addActionListener(this::Btn_BuscarActionPerformed);
+
+        jLabel2.setText("Ingrese: Codigo, Nombre o Categoria");
+
+        Txt_BuscarPro.addActionListener(this::Txt_BuscarProActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(161, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(152, 152, 152))
             .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(jToggleButton1)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(104, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(135, 135, 135))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(166, 166, 166))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(Txt_BuscarPro, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(70, 70, 70)
+                        .addComponent(Btn_Buscar)
+                        .addGap(77, 77, 77))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
+                .addGap(37, 37, 37)
                 .addComponent(jLabel1)
-                .addGap(75, 75, 75)
-                .addComponent(jToggleButton1)
-                .addContainerGap(155, Short.MAX_VALUE))
+                .addGap(36, 36, 36)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Txt_BuscarPro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Btn_Buscar))
+                .addContainerGap(139, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
+    private void Btn_BuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_BuscarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jToggleButton1ActionPerformed
+        String criterio = Txt_BuscarPro.getText();
+
+
+        String resultado = controlador.buscarProductoGeneral(criterio);
+
+        JOptionPane.showMessageDialog(this, resultado);
+    }//GEN-LAST:event_Btn_BuscarActionPerformed
+
+    private void Txt_BuscarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Txt_BuscarProActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Txt_BuscarProActionPerformed
 
     /**
      * @param args the command line arguments
@@ -94,7 +122,9 @@ public class Buscar_Producto extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JToggleButton Btn_Buscar;
+    private javax.swing.JTextField Txt_BuscarPro;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JToggleButton jToggleButton1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

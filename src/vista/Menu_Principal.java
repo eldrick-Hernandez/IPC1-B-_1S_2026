@@ -34,12 +34,13 @@ public class Menu_Principal extends javax.swing.JFrame {
         Btn_GenerarReport = new javax.swing.JButton();
         Btn_BuscarProduc = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("Sistema Inventario / Tienda De Ropa");
 
         Btn_AgregarProd.setText("Agregar Producto");
         Btn_AgregarProd.setToolTipText("");
+        Btn_AgregarProd.addActionListener(this::Btn_AgregarProdActionPerformed);
 
         Btn_EliminarPro.setText("Eliminar Producto");
         Btn_EliminarPro.addActionListener(this::Btn_EliminarProActionPerformed);
@@ -119,10 +120,14 @@ public class Menu_Principal extends javax.swing.JFrame {
 
     private void Btn_EliminarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_EliminarProActionPerformed
         // TODO add your handling code here:
+        // Dirigimos a la vista de Eliminar
+        Eliminar_Producto ventana = new Eliminar_Producto();
+        ventana.setVisible(true);
     }//GEN-LAST:event_Btn_EliminarProActionPerformed
 
     private void Btn_SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_SalirActionPerformed
-        // TODO add your handling code here:
+        // salir XD
+        System.exit(0);
     }//GEN-LAST:event_Btn_SalirActionPerformed
 
     private void Btn_RegisVentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_RegisVentaActionPerformed
@@ -130,7 +135,12 @@ public class Menu_Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_Btn_RegisVentaActionPerformed
 
     private void Btn_AcercaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_AcercaActionPerformed
-        // TODO add your handling code here:
+        // Mi info
+        javax.swing.JOptionPane.showMessageDialog(this,
+        "Sistema de Inventario - Tienda de Ropa" +
+        "Estudiante: Eldrick Aldair Hernández\n" +
+        "Curso: IPC1_B_S1_2026\n" +
+        "Proyecto Inventario ");
     }//GEN-LAST:event_Btn_AcercaActionPerformed
 
     private void Btn_GenerarReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_GenerarReportActionPerformed
@@ -138,8 +148,16 @@ public class Menu_Principal extends javax.swing.JFrame {
     }//GEN-LAST:event_Btn_GenerarReportActionPerformed
 
     private void Btn_BuscarProducActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_BuscarProducActionPerformed
-        // TODO add your handling code here:
+        // Dirigimos a la vista de Buscar producto
+        Buscar_Producto ventana = new Buscar_Producto();
+        ventana.setVisible(true);
     }//GEN-LAST:event_Btn_BuscarProducActionPerformed
+
+    private void Btn_AgregarProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_AgregarProdActionPerformed
+        // Dirigimos a la vista de Agregar
+        Agregar_Producto ventana = new Agregar_Producto();
+        ventana.setVisible(true);
+    }//GEN-LAST:event_Btn_AgregarProdActionPerformed
 
     /**
      * @param args the command line arguments

@@ -1,5 +1,6 @@
 package clase;
 
+
 /**
  *
  * @author Eldrick
@@ -13,7 +14,7 @@ public class Inventario_Venta {
         inventario = new Producto[100]; // capacidad
         contador = 0;
     }
-    
+        
     
     public String agregarProducto(String codigo, String nombre, String categoria, double precio, int stock) {
 
@@ -37,7 +38,7 @@ public class Inventario_Venta {
         return "Inventario lleno";
     }
 
-    public Producto buscarProducto(String codigo) {
+    /*public Producto buscarProducto(String codigo) {
 
         for (int i = 0; i < contador; i++) {
             if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
@@ -46,7 +47,34 @@ public class Inventario_Venta {
         }
 
         return null;
+    }*/
+    
+    
+    public String buscarProducto(String criterio) {
+
+    String resultado = "";
+
+    for (int i = 0; i < contador; i++) {
+
+        if (inventario[i].getCodigo().equalsIgnoreCase(criterio) ||
+            inventario[i].getNombre().equalsIgnoreCase(criterio) ||
+            inventario[i].getCategoria().equalsIgnoreCase(criterio)) {
+
+            resultado += "Codigo: " + inventario[i].getCodigo() +
+                         "\nNombre: " + inventario[i].getNombre() +
+                         "\nCategoria: " + inventario[i].getCategoria() +
+                         "\nPrecio: " + inventario[i].getPrecio() +
+                         "\nStock: " + inventario[i].getStock() +
+                         "\n\n";
+        }
     }
+
+    if (resultado.equals("")) {
+        resultado = "Producto no encontrado";
+    }
+
+    return resultado;
+}
 
     public String eliminarProducto(String codigo) {
 
@@ -65,6 +93,8 @@ public class Inventario_Venta {
 
         return "Producto no encontrado";
     }
+    
+    
 }
 
 

@@ -1,13 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package controlador;
+
+import clase.Producto;
 
 /**
  *
  * @author User
  */
 public class Controlador_Producto {
-    
+      public Producto crearProducto(String codigo, String nombre, String categoria, double precio, int stock) {
+        return new Producto(codigo, nombre, categoria, precio, stock);
+    }
 }
