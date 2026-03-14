@@ -94,6 +94,29 @@ public class Inventario_Venta {
         return "Producto no encontrado";
     }
     
+    public String registrarVenta(String codigo, int cantidad) {
+
+        for (int i = 0; i < contador; i++) {
+
+            if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
+
+                if (inventario[i].getStock() < cantidad) {
+                    return "Error: stock insuficiente";
+                }
+
+                inventario[i].setStock(inventario[i].getStock() - cantidad);
+
+                double total = inventario[i].getPrecio() * cantidad;
+
+                return "Producto: " + inventario[i].getNombre() +
+                       "\nCantidad: " + cantidad +
+                       "\nPrecio unitario: " + inventario[i].getPrecio() +
+                       "\nTotal: " + total;
+            }
+        }
+
+        return "Producto no encontrado";
+    }
     
 }
 

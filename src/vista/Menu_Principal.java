@@ -1,12 +1,14 @@
 
 package vista;
 
+import controlador.Controlador_Inventario_Venta;
+
 /**
  *
  * @author User
  */
 public class Menu_Principal extends javax.swing.JFrame {
-    
+    private Controlador_Inventario_Venta controlador = new Controlador_Inventario_Venta();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Menu_Principal.class.getName());
 
     /**
@@ -121,7 +123,7 @@ public class Menu_Principal extends javax.swing.JFrame {
     private void Btn_EliminarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_EliminarProActionPerformed
         // TODO add your handling code here:
         // Dirigimos a la vista de Eliminar
-        Eliminar_Producto ventana = new Eliminar_Producto();
+        Eliminar_Producto ventana = new Eliminar_Producto(controlador);
         ventana.setVisible(true);
     }//GEN-LAST:event_Btn_EliminarProActionPerformed
 
@@ -132,12 +134,15 @@ public class Menu_Principal extends javax.swing.JFrame {
 
     private void Btn_RegisVentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_RegisVentaActionPerformed
         // TODO add your handling code here:
+        Registrar_Venta ventana = new Registrar_Venta(controlador);
+        ventana.setVisible(true);
+
     }//GEN-LAST:event_Btn_RegisVentaActionPerformed
 
     private void Btn_AcercaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_AcercaActionPerformed
         // Mi info
         javax.swing.JOptionPane.showMessageDialog(this,
-        "Sistema de Inventario - Tienda de Ropa" +
+        "Sistema de Inventario - Tienda de Ropa\n" +
         "Estudiante: Eldrick Aldair Hernández\n" +
         "Curso: IPC1_B_S1_2026\n" +
         "Proyecto Inventario ");
@@ -149,16 +154,17 @@ public class Menu_Principal extends javax.swing.JFrame {
 
     private void Btn_BuscarProducActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_BuscarProducActionPerformed
         // Dirigimos a la vista de Buscar producto
-        Buscar_Producto ventana = new Buscar_Producto();
+        Buscar_Producto ventana = new Buscar_Producto(controlador);
         ventana.setVisible(true);
     }//GEN-LAST:event_Btn_BuscarProducActionPerformed
 
     private void Btn_AgregarProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_AgregarProdActionPerformed
         // Dirigimos a la vista de Agregar
-        Agregar_Producto ventana = new Agregar_Producto();
+        Agregar_Producto ventana = new Agregar_Producto(controlador);
         ventana.setVisible(true);
     }//GEN-LAST:event_Btn_AgregarProdActionPerformed
 
+    
     /**
      * @param args the command line arguments
      */

@@ -3,20 +3,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
-
+import controlador.Controlador_Inventario_Venta;
+import javax.swing.JOptionPane;
 /**
  *
  * @author User
  */
 public class Eliminar_Producto extends javax.swing.JFrame {
-    
+    private Controlador_Inventario_Venta controlador;
+    //private Controlador_Inventario_Venta controlador = new Controlador_Inventario_Venta();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Eliminar_Producto.class.getName());
 
     /**
      * Creates new form Eliminar_Producto
      */
-    public Eliminar_Producto() {
+    
+    public Eliminar_Producto(Controlador_Inventario_Venta controlador) {
         initComponents();
+        this.controlador = controlador;
     }
 
     /**
@@ -28,21 +32,95 @@ public class Eliminar_Producto extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        Btn_EliminarPro = new javax.swing.JButton();
+        Txt_CodigoEliminar = new javax.swing.JTextField();
+        Btn_Cerrar = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+
+        jLabel1.setText("Eliminar Producto");
+
+        jLabel2.setText("Codigo de Producto");
+
+        Btn_EliminarPro.setText("Eliminar");
+        Btn_EliminarPro.addActionListener(this::Btn_EliminarProActionPerformed);
+
+        Txt_CodigoEliminar.addActionListener(this::Txt_CodigoEliminarActionPerformed);
+
+        Btn_Cerrar.setText("Cerrar");
+        Btn_Cerrar.addActionListener(this::Btn_CerrarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(147, 147, 147)
+                        .addComponent(jLabel1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(83, 83, 83)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(64, 64, 64)
+                                .addComponent(Btn_EliminarPro))
+                            .addComponent(Txt_CodigoEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(69, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(Btn_Cerrar)
+                .addGap(52, 52, 52))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addComponent(jLabel1)
+                .addGap(57, 57, 57)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(Btn_EliminarPro))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(Txt_CodigoEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
+                .addComponent(Btn_Cerrar)
+                .addGap(49, 49, 49))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void Txt_CodigoEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Txt_CodigoEliminarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Txt_CodigoEliminarActionPerformed
+
+    private void Btn_EliminarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_EliminarProActionPerformed
+            // TODO add your handling code here:
+        String codigo = Txt_CodigoEliminar.getText();
+
+int confirmacion = JOptionPane.showConfirmDialog(
+        this,
+        "¿Seguro que desea eliminar este producto?",
+        "Confirmar eliminación",
+        JOptionPane.YES_NO_OPTION
+);
+
+if (confirmacion == JOptionPane.YES_OPTION) {
+
+    String mensaje = controlador.eliminarProducto(codigo);
+
+    JOptionPane.showMessageDialog(this, mensaje);
+}
+    }//GEN-LAST:event_Btn_EliminarProActionPerformed
+
+    private void Btn_CerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_CerrarActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_Btn_CerrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -66,9 +144,16 @@ public class Eliminar_Producto extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Eliminar_Producto().setVisible(true));
+        java.awt.EventQueue.invokeLater(() ->
+        new Eliminar_Producto(new Controlador_Inventario_Venta()).setVisible(true)
+        );
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Btn_Cerrar;
+    private javax.swing.JButton Btn_EliminarPro;
+    private javax.swing.JTextField Txt_CodigoEliminar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

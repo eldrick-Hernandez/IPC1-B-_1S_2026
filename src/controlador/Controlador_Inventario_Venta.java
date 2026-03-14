@@ -23,5 +23,8 @@ public class Controlador_Inventario_Venta {
     public String eliminarProducto(String codigo) {
         return inventario.eliminarProducto(codigo);
     }
-
+    
+    public String registrarVenta(String codigo, int cantidad){
+        return inventario.registrarVenta(codigo, cantidad);
+    }
 }

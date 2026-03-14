@@ -4,6 +4,7 @@
  */
 package vista;
 import controlador.Controlador_Inventario_Venta;
+import controlador.Controlador_Inventario_Venta;
 import javax.swing.JOptionPane;
 /**
  *
@@ -11,16 +12,16 @@ import javax.swing.JOptionPane;
  */
 public class Buscar_Producto extends javax.swing.JFrame {
     
-    private Controlador_Inventario_Venta controlador = new Controlador_Inventario_Venta();
+    private Controlador_Inventario_Venta controlador;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Buscar_Producto.class.getName());
 
     /**
      * Creates new form Buscar_Producto
      */
-    public Buscar_Producto() {
+    public Buscar_Producto(Controlador_Inventario_Venta controlador) {
         initComponents();
+        this.controlador = controlador;
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -34,8 +35,9 @@ public class Buscar_Producto extends javax.swing.JFrame {
         Btn_Buscar = new javax.swing.JToggleButton();
         jLabel2 = new javax.swing.JLabel();
         Txt_BuscarPro = new javax.swing.JTextField();
+        Btn_Cerrar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("Buscar Producto");
 
@@ -46,6 +48,9 @@ public class Buscar_Producto extends javax.swing.JFrame {
 
         Txt_BuscarPro.addActionListener(this::Txt_BuscarProActionPerformed);
 
+        Btn_Cerrar.setText("Cerrar");
+        Btn_Cerrar.addActionListener(this::Btn_CerrarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -53,17 +58,21 @@ public class Buscar_Producto extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(104, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addComponent(jLabel2)
+                            .addGap(135, 135, 135))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addComponent(jLabel1)
+                            .addGap(166, 166, 166))
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(Txt_BuscarPro, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(70, 70, 70)
+                            .addComponent(Btn_Buscar)
+                            .addGap(77, 77, 77)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(135, 135, 135))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(166, 166, 166))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(Txt_BuscarPro, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(70, 70, 70)
-                        .addComponent(Btn_Buscar)
-                        .addGap(77, 77, 77))))
+                        .addComponent(Btn_Cerrar)
+                        .addGap(20, 20, 20))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -76,7 +85,9 @@ public class Buscar_Producto extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Txt_BuscarPro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Btn_Buscar))
-                .addContainerGap(139, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 85, Short.MAX_VALUE)
+                .addComponent(Btn_Cerrar)
+                .addGap(27, 27, 27))
         );
 
         pack();
@@ -95,6 +106,11 @@ public class Buscar_Producto extends javax.swing.JFrame {
     private void Txt_BuscarProActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Txt_BuscarProActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_Txt_BuscarProActionPerformed
+
+    private void Btn_CerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_CerrarActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_Btn_CerrarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -118,11 +134,14 @@ public class Buscar_Producto extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Buscar_Producto().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> 
+        new Buscar_Producto(new Controlador_Inventario_Venta()).setVisible(true)
+        );
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton Btn_Buscar;
+    private javax.swing.JButton Btn_Cerrar;
     private javax.swing.JTextField Txt_BuscarPro;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
