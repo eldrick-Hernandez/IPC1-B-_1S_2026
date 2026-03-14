@@ -1,6 +1,11 @@
 package clase;
-
-
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.time.format.DateTimeFormatter;
 /**
  *
  * @author Eldrick
@@ -96,7 +101,7 @@ public class Inventario_Venta {
     
     public String registrarVenta(String codigo, int cantidad) {
 
-        for (int i = 0; i < contador; i++) {
+            for (int i = 0; i < contador; i++) {
 
             if (inventario[i].getCodigo().equalsIgnoreCase(codigo)) {
 
@@ -108,15 +113,145 @@ public class Inventario_Venta {
 
                 double total = inventario[i].getPrecio() * cantidad;
 
-                return "Producto: " + inventario[i].getNombre() +
-                       "\nCantidad: " + cantidad +
-                       "\nPrecio unitario: " + inventario[i].getPrecio() +
-                       "\nTotal: " + total;
+                // GUARDAR EN ARCHIVO
+                try {
+
+                    FileWriter archivo = new FileWriter("ventas.txt", true);
+
+                    LocalDateTime fecha = LocalDateTime.now();
+
+                    archivo.write(
+                        inventario[i].getCodigo() + "," +
+                        cantidad + "," +
+                        fecha + "," +
+                        total + "\n"
+                    );
+
+                    archivo.close();
+
+                } catch (IOException e) {
+                    return "Error guardando venta";
+                }
+
+                LocalDateTime fecha = LocalDateTime.now();
+
+                    return "Producto: " + inventario[i].getNombre() +
+                           "\nCantidad: " + cantidad +
+                           "\nPrecio unitario: " + inventario[i].getPrecio() +
+                           "\nTotal: " + total +
+                           "\nFecha y hora: " + fecha;
             }
         }
 
         return "Producto no encontrado";
     }
+    
+    ///Generador de reportes
+        public String generarReporteStock() {
+
+        try {
+
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd_MM_yyyy_HH_mm_ss");
+            String nombreArchivo = LocalDateTime.now().format(formato) + "_Stock.html";
+
+            FileWriter archivo = new FileWriter(nombreArchivo);
+
+            archivo.write("<html>");
+            archivo.write("<head><title>Reporte de Stock</title></head>");
+            archivo.write("<body>");
+            archivo.write("<h2>Reporte de Inventario</h2>");
+            archivo.write("<table border='1'>");
+
+            archivo.write("<tr>");
+            archivo.write("<th>Codigo</th>");
+            archivo.write("<th>Nombre</th>");
+            archivo.write("<th>Categoria</th>");
+            archivo.write("<th>Precio</th>");
+            archivo.write("<th>Stock</th>");
+            archivo.write("</tr>");
+
+            for (int i = 0; i < contador; i++) {
+
+                archivo.write("<tr>");
+
+                archivo.write("<td>" + inventario[i].getCodigo() + "</td>");
+                archivo.write("<td>" + inventario[i].getNombre() + "</td>");
+                archivo.write("<td>" + inventario[i].getCategoria() + "</td>");
+                archivo.write("<td>" + inventario[i].getPrecio() + "</td>");
+                archivo.write("<td>" + inventario[i].getStock() + "</td>");
+
+                archivo.write("</tr>");
+
+            }
+
+            archivo.write("</table>");
+            archivo.write("</body>");
+            archivo.write("</html>");
+
+            archivo.close();
+
+            return "Reporte generado: " + nombreArchivo;
+
+        } catch (IOException e) {
+
+            return "Error generando reporte";
+
+        }
+    }
+        
+        public String generarReporteVentas() {
+
+            try {
+
+                DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd_MM_yyyy_HH_mm_ss");
+                String nombreArchivo = LocalDateTime.now().format(formato) + "_Venta.html";
+
+                FileWriter archivo = new FileWriter(nombreArchivo);
+
+                archivo.write("<html>");
+                archivo.write("<head><title>Reporte de Ventas</title></head>");
+                archivo.write("<body>");
+                archivo.write("<h2>Historial de Ventas</h2>");
+                archivo.write("<table border='1'>");
+
+                archivo.write("<tr>");
+                archivo.write("<th>Codigo</th>");
+                archivo.write("<th>Cantidad</th>");
+                archivo.write("<th>Fecha</th>");
+                archivo.write("<th>Total</th>");
+                archivo.write("</tr>");
+
+                BufferedReader lector = new BufferedReader(new FileReader("ventas.txt"));
+                String linea;
+
+                while ((linea = lector.readLine()) != null) {
+
+                    String[] datos = linea.split(",");
+
+                    archivo.write("<tr>");
+                    archivo.write("<td>" + datos[0] + "</td>");
+                    archivo.write("<td>" + datos[1] + "</td>");
+                    archivo.write("<td>" + datos[2] + "</td>");
+                    archivo.write("<td>" + datos[3] + "</td>");
+                    archivo.write("</tr>");
+                }
+
+                lector.close();
+
+                archivo.write("</table>");
+                archivo.write("</body>");
+                archivo.write("</html>");
+
+                archivo.close();
+
+                return "Reporte de ventas generado: " + nombreArchivo;
+
+            } catch (IOException e) {
+
+                return "Error generando reporte de ventas";
+
+            }
+        }
     
 }
 

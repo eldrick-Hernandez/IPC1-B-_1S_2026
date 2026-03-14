@@ -27,4 +27,12 @@ public class Controlador_Inventario_Venta {
     public String registrarVenta(String codigo, int cantidad){
         return inventario.registrarVenta(codigo, cantidad);
     }
+    
+    public String generarReporteStock(){
+        return inventario.generarReporteStock();
+    }
+    
+    public String generarReporteVentas(){
+       return inventario.generarReporteVentas();
+    }
 }

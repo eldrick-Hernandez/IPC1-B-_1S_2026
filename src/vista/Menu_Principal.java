@@ -150,6 +150,8 @@ public class Menu_Principal extends javax.swing.JFrame {
 
     private void Btn_GenerarReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_GenerarReportActionPerformed
         // TODO add your handling code here:
+        Generar_Reporte ventana = new Generar_Reporte(controlador);
+        ventana.setVisible(true);
     }//GEN-LAST:event_Btn_GenerarReportActionPerformed
 
     private void Btn_BuscarProducActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Btn_BuscarProducActionPerformed
